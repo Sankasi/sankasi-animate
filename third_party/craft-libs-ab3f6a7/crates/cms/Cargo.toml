@@ -1,0 +1,31 @@
+[package]
+autotests = false
+name = "craft-cms"
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+rust-version = "1.95"
+repository = "https://github.com/Sankasi/sankasi-animate"
+description = "Pure-Rust ICC v2/v4 colour management: profile parsing and writing, transforms, rendering intents, black point compensation"
+# The FOGRA39 measurement data and the tests that read it stay in the repository. The FOGRA51 and
+# FOGRA52 data in `data/` ships, since `measured` embeds it.
+exclude = ["tests/data", "tests/fogra39.rs"]
+
+[lints]
+workspace = true
+
+[dependencies]
+md5 = { package = "md-5", version = "0.10", default-features = false }
+serde = { version = "1", features = ["derive"], optional = true }
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+rayon = { version = "1" }
+
+[dev-dependencies]
+craft-testkit = { path = "../testkit" }
+moxcms = "0.8"
+serde_json = { version = "1" }
+sha2 = { version = "0.10", default-features = false, features = ["std"] }
+
+[features]
+serde = ["dep:serde"]

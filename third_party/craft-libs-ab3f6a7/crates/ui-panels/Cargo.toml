@@ -1,0 +1,49 @@
+[package]
+name = "craft-ui-panels"
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/Sankasi/sankasi-animate"
+rust-version = "1.95"
+description = "Sections, dialogs, docking and rails of the craft UI library"
+
+[lib]
+# Every test lives in the `it` integration binary.
+test = false
+
+[lints]
+workspace = true
+
+[features]
+suite = ["testing", "craft-ui-widgets/suite"]
+default = []
+# `craft_ui::testing` with `testing::internals`.
+testing = ["craft-ui-widgets/testing"]
+
+[dependencies]
+craft-ui-widgets = { path = "../ui-widgets" }
+craft-behavior = { path = "../behavior" }
+craft-keymap = { features = ["egui"], path = "../keymap" }
+craft-theme = { path = "../theme" }
+craft-ui-macros = { path = "../ui-macros" }
+egui = { version = "0.37", default-features = false }
+craft-host = { path = "../host" }
+# `dialog::UnsavedChangesDialog` answers a `craft_quit` close.
+craft-quit = { path = "../quit" }
+craft-i18n = { features = ["collate"], path = "../i18n" }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1" }
+
+[dev-dependencies]
+craft-ui-panels = { path = ".", features = ["suite"] }
+craft-behavior = { path = "../behavior" }
+craft-keymap = { features = ["egui"], path = "../keymap" }
+craft-theme = { path = "../theme" }
+egui = { version = "0.37", default-features = false }
+serde = { version = "1", features = ["derive"] }
+toml = { version = "1.1", default-features = false, features = ["std", "parse", "serde"] }
+
+[[test]]
+name = "it"
+path = "tests/it/main.rs"
+harness = false

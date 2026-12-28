@@ -1,0 +1,37 @@
+[package]
+name = "egui_system_font_provider"
+version = "0.37.0"
+authors = ["Emil Ernerfeldt <emil.ernerfeldt@gmail.com>"]
+description = "Load system fonts on demand for characters the egui fonts lack"
+edition = "2024"
+rust-version = "1.95"
+homepage = "https://github.com/emilk/egui/tree/main/crates/egui_system_font_provider"
+license = "MIT OR Apache-2.0"
+readme = "README.md"
+repository = "https://github.com/emilk/egui/tree/main/crates/egui_system_font_provider"
+categories = ["gui"]
+keywords = ["egui", "gui", "fonts", "text"]
+include = ["../../LICENSE-APACHE", "../../LICENSE-MIT", "**/*.rs", "Cargo.toml"]
+
+[lints]
+workspace = true
+
+[package.metadata.docs.rs]
+all-features = true
+rustdoc-args = ["--generate-link-to-definition"]
+
+[lib]
+
+
+[dependencies]
+epaint = { features = ["color_fonts"], path = "../epaint" }
+
+fontique = { version = "0.11.1", default-features = false, features = ["system", "fontconfig-dlopen"] }
+log = { version = "0.4.34", features = ["std"] }
+poll-promise = { version = "0.3.0", default-features = false }
+skrifa = { version = "0.44.0", default-features = false, features = ["std", "autohint_shaping"] }
+sys-locale = { version = "0.3.2" }
+unicode-script = { version = "0.5.8" }
+
+[dev-dependencies]
+egui = { version = "0.37.0", path = "../egui", default-features = false }

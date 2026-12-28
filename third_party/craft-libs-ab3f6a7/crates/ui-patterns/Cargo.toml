@@ -1,0 +1,55 @@
+[package]
+name = "craft-ui-patterns"
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/Sankasi/sankasi-animate"
+rust-version = "1.95"
+description = "Ready-made dialogs, presets, preferences and dock patterns of the craft UI library"
+
+[lib]
+# Every test lives in the `it` integration binary.
+test = false
+
+[lints]
+workspace = true
+
+[features]
+suite = ["testing", "craft-ui-panels/suite"]
+default = []
+# `craft_ui::testing`.
+testing = ["craft-ui-panels/testing"]
+
+[dependencies]
+craft-ui-panels = { path = "../ui-panels" }
+craft-behavior = { path = "../behavior" }
+craft-keymap = { features = ["egui"], path = "../keymap" }
+craft-platform = { features = ["diagnostics"], path = "../platform" }
+craft-theme = { path = "../theme" }
+craft-ui-macros = { path = "../ui-macros" }
+egui = { version = "0.37", default-features = false }
+craft-host = { path = "../host" }
+craft-i18n = { features = ["collate"], path = "../i18n" }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1" }
+# `patterns::preferences::SettingsDocument` turns an app's settings struct into a draft table and back; `toml_edit` gives
+# the struct's field order, which a `toml::Table` sorts away.
+toml = { version = "1.1", default-features = false, features = ["std", "parse", "serde"] }
+toml_edit = { version = "0.25", features = ["serde"] }
+# `patterns::form_dialogs::PdfExportDialog` edits `craft_pdf::settings::PdfSettings`.
+craft-pdf = { path = "../pdf", version = "=0.1.0", default-features = false }
+# `patterns::form_dialogs::Secret` zeroes its buffer on drop.
+zeroize = "1.9"
+
+[dev-dependencies]
+craft-ui-patterns = { path = ".", features = ["suite"] }
+craft-behavior = { path = "../behavior" }
+craft-theme = { path = "../theme" }
+craft-ui-test-kit = { features = ["suite"], path = "../ui-test-kit" }
+egui = { version = "0.37", default-features = false }
+serde = { version = "1", features = ["derive"] }
+
+[[test]]
+name = "it"
+path = "tests/it/main.rs"
+harness = false

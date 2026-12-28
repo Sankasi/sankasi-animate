@@ -1,0 +1,19 @@
+[package]
+name = "craft-control-protocol"
+description = "Authenticated bounded JSON-lines control protocol"
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+rust-version = "1.95"
+repository = "https://github.com/Sankasi/sankasi-animate"
+
+[lints]
+workspace = true
+
+[dependencies]
+serde_json = { version = "1" }
+subtle = "2"
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+# The session token: 32 random bytes from the operating system (MIT OR Apache-2.0).
+getrandom = "0.3"

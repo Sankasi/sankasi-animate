@@ -1,0 +1,16 @@
+[package]
+name = "craft-lottie"
+description = "Lottie (Bodymovin) JSON and dotLottie ZIP containers: the lottie-spec 1.0 document model, bounded readers and writers, animated properties, keyframes, ease tangents, bezier paths, gradients, value coercions and embedded image data URIs"
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+rust-version = "1.95"
+repository = "https://github.com/Sankasi/sankasi-animate"
+
+[lints]
+workspace = true
+
+[dependencies]
+craft-zip = { path = "../zip" }
+serde_json = { version = "1" }
+thiserror = { version = "2" }

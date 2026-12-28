@@ -1,0 +1,11 @@
+[package]
+name = "craft-palette"
+description = "Bounded, application-independent GIMP and RIFF palette reading"
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+rust-version = "1.95"
+repository = "https://github.com/Sankasi/sankasi-animate"
+
+[lints]
+workspace = true

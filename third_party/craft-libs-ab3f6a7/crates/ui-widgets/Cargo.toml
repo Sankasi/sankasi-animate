@@ -1,0 +1,62 @@
+[package]
+name = "craft-ui-widgets"
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/Sankasi/sankasi-animate"
+rust-version = "1.95"
+description = "Components of the craft UI library: buttons, choices, fields, lists, menus, pickers, tabs, tables and bars"
+
+[lib]
+# Every test lives in the `it` integration binary.
+test = false
+
+[lints]
+workspace = true
+
+# Files of other crates that this crate's build or tests read. CI selects this crate's tests
+# when one of them changes (craft-common-actions' select-platforms).
+[package.metadata.craft]
+reads = [
+    "crates/ui-contract/tests/fonts/NotoSansArabic-test.ttf",
+    "crates/font-subset/tests/data/abel/Abel-Regular.ttf",
+]
+
+[features]
+suite = ["testing", "craft-ui-contract/suite"]
+default = []
+# `craft_ui::testing` with the story helpers that show components.
+testing = ["craft-ui-contract/testing"]
+
+[dependencies]
+craft-ui-contract = { path = "../ui-contract" }
+craft-behavior = { path = "../behavior" }
+craft-keymap = { features = ["egui"], path = "../keymap" }
+craft-theme = { path = "../theme" }
+craft-ui-macros = { path = "../ui-macros" }
+egui = { version = "0.37", default-features = false }
+craft-host = { path = "../host" }
+craft-i18n = { features = ["collate"], path = "../i18n" }
+smallvec = { version = "1" }
+serde = { version = "1", features = ["derive"] }
+# Picture rasterising: the bounded usvg/resvg stack every Craft app shares, without text or raster images.
+craft-svg = { features = ["draw"], path = "../svg" }
+# A picture whose SVG is refused says why once, as the icon set does.
+log = { version = "0.4" }
+# A radial menu item without an icon shows the first grapheme of its label.
+unicode-segmentation = "1.13"
+
+[dev-dependencies]
+craft-ui-widgets = { path = ".", features = ["suite"] }
+craft-behavior = { path = "../behavior" }
+craft-host = { path = "../host" }
+craft-i18n = { features = ["collate"], path = "../i18n" }
+craft-keymap = { features = ["egui"], path = "../keymap" }
+craft-theme = { path = "../theme" }
+craft-ui-test-kit = { features = ["suite"], path = "../ui-test-kit" }
+egui = { version = "0.37", default-features = false }
+
+[[test]]
+name = "it"
+path = "tests/it/main.rs"
+harness = false

@@ -1,0 +1,17 @@
+[package]
+name = "craft-nightly"
+description = "Self-contained nightly profile isolation, launch protocol, and security fence for Craft desktop apps and ArtCraft Launcher."
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+rust-version = "1.95"
+repository = "https://github.com/Sankasi/sankasi-animate"
+
+[dependencies]
+
+[target.'cfg(windows)'.dependencies]
+uds_windows = "1.2.1"
+winsafe = { version = "0.0.29", default-features = false, features = ["kernel"] }
+
+[lints]
+workspace = true

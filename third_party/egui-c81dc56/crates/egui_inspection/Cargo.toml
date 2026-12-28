@@ -1,0 +1,43 @@
+[package]
+name = "egui_inspection"
+version = "0.37.0"
+authors = ["Lucas Meurer <hi@lucasmerlin.me>", "Emil Ernerfeldt <emil.ernerfeldt@gmail.com>"]
+description = "Protocol and egui::Plugin for inspection of egui apps"
+edition = "2024"
+rust-version = "1.95"
+homepage = "https://github.com/emilk/egui"
+license = "MIT OR Apache-2.0"
+readme = "./README.md"
+repository = "https://github.com/emilk/egui"
+categories = ["gui", "development-tools::testing", "accessibility"]
+keywords = ["gui", "egui", "inspector", "accesskit", "mcp"]
+include = ["../../LICENSE-APACHE", "../../LICENSE-MIT", "**/*.rs", "Cargo.toml"]
+
+[package.metadata.docs.rs]
+all-features = true
+rustdoc-args = ["--generate-link-to-definition"]
+
+[features]
+default = []
+
+## Screenshot PNG encoding — the `EncodedPng::from_color_image` / `from_rgba` constructors.
+## `egui/bytemuck` is required for `ColorImage::as_raw` in `from_color_image`.
+png = ["dep:image", "image/png", "egui/bytemuck"]
+
+## `InspectionPlugin` — an `egui::Plugin` that serves the request/response inspection
+## protocol over TCP. Apps usually enable inspection by setting the `EGUI_INSPECTION` env var
+## (handled by eframe's `inspection` feature).
+plugin = ["png", "dep:log"]
+
+[dependencies]
+egui = { features = ["serde"], path = "../egui" }
+serde = { version = "1.0", features = ["derive"] }
+serde_bytes = { version = "0.11.19" }
+rmp-serde = { version = "1.3" }
+
+image = { version = "0.25.10", default-features = false, optional = true }
+log = { version = "0.4.34", features = ["std"], optional = true }
+document-features = { version = "0.2.12", optional = true }
+
+[lints]
+workspace = true

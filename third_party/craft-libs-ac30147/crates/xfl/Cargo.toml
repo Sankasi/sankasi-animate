@@ -1,0 +1,19 @@
+[package]
+name = "craft-xfl"
+description = "Bounded XFL/FLA package reader and native shape-edge parser."
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+rust-version = "1.95"
+repository = "https://github.com/Sankasi/sankasi-animate"
+
+[lints]
+workspace = true
+
+[dependencies]
+craft-xml = { path = "../xml" }
+miniz_oxide = "0.8"
+thiserror = { version = "2" }
+
+[dev-dependencies]
+"craft-testkit-ac30147" = { path = "../testkit" }

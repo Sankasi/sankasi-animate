@@ -1,0 +1,73 @@
+[package]
+name = "craft-ui-shell"
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/Sankasi/sankasi-animate"
+rust-version = "1.95"
+description = "The app shell and title bar of the craft UI library, and its eframe entry point"
+
+[lib]
+# Every test lives in the `it` integration binary.
+test = false
+
+[lints]
+workspace = true
+
+[features]
+suite = ["testing", "craft-ui-panels/suite"]
+default = []
+# `shell::app`: the eframe entry point.
+app = ["dep:eframe", "dep:winit", "craft-host/winit-adapter", "dep:log", "craft-platform/diagnostics"]
+# `craft_ui::testing`.
+testing = ["craft-ui-panels/testing"]
+
+[dependencies]
+craft-ui-panels = { path = "../ui-panels" }
+craft-behavior = { path = "../behavior" }
+# `open::CAN_REVEAL`: whether the start screen offers Show in Folder.
+craft-platform = { path = "../platform" }
+log = { version = "0.4", optional = true }
+craft-theme = { path = "../theme" }
+craft-ui-macros = { path = "../ui-macros" }
+egui = { version = "0.37", default-features = false }
+eframe = { version = "0.37", default-features = false, features = ["wgpu", "x11", "wayland", "default_fonts"], optional = true }
+craft-host = { path = "../host" }
+# `ui`: `desktop::fits`, for `embed::before_ui`'s first fit.
+craft-window = { features = ["ui"], path = "../window" }
+craft-i18n = { features = ["collate"], path = "../i18n" }
+# The saved forms of `ScreenMode`, `RecentView` and `RecentSort`.
+serde = { version = "1", features = ["derive"] }
+# The caption button icons.
+craft-svg = { features = ["draw"], path = "../svg" }
+# `std::time::Instant` on native; the browser clock on wasm, where `Instant::now` panics.
+web-time = "1.1"
+
+# `embed::before_ui` takes the root window's handle (eframe's `Frame`).
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+raw-window-handle = "0.6"
+# `app::run` moves the root window to its saved position; `embed::listed_monitors` reads each winit monitor's
+# `HMONITOR` value on Windows.
+winit = { version = "0.30", default-features = false, optional = true }
+
+# `AppSpec::new` installs `craft_window::system::SystemWindows`, which reads AppKit without craft-window's egui layer.
+[target.'cfg(target_os = "macos")'.dependencies]
+craft-window = { features = ["appkit"], path = "../window" }
+
+[target.'cfg(any(target_os = "linux", target_os = "freebsd", target_os = "dragonfly", target_os = "netbsd", target_os = "openbsd"))'.dependencies]
+
+[dev-dependencies]
+craft-ui-shell = { path = ".", features = ["suite", "app"] }
+eframe = { version = "0.37", default-features = false }
+craft-behavior = { path = "../behavior" }
+craft-host = { path = "../host" }
+craft-theme = { path = "../theme" }
+craft-ui-test-kit = { features = ["suite"], path = "../ui-test-kit" }
+craft-window = { path = "../window" }
+egui = { version = "0.37", default-features = false }
+serde_json = { version = "1" }
+
+[[test]]
+name = "it"
+path = "tests/it/main.rs"
+harness = false

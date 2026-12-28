@@ -1,0 +1,22 @@
+[package]
+name = "craft-math"
+description = "Equations as one tree (the Office Math object model) with its syntaxes: OMML, MathML, LaTeX math and the UnicodeMath linear format, read and written."
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+rust-version = "1.95"
+repository = "https://github.com/Sankasi/sankasi-animate"
+
+[lints]
+workspace = true
+
+[dependencies]
+"craft-xml-ab3f6a7" = { path = "../xml" }
+# A conforming XML parser (names, namespaces, characters), for checking kept OMML before it is
+# written verbatim; already in the lock as a dependency of other crates.
+roxmltree = "0.21"
+serde = { version = "1", features = ["derive"] }
+
+[dev-dependencies]
+serde_json = { version = "1" }
+proptest = { version = "1.7" }

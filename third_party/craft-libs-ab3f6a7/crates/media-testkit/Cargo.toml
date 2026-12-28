@@ -1,0 +1,15 @@
+[package]
+name = "craft-media-testkit"
+description = "Oracle-test support (ffmpeg discovery, fixture locations) for the craft-libs media crates. Test support only."
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+rust-version = "1.95"
+repository = "https://github.com/Sankasi/sankasi-animate"
+publish = false
+
+[dependencies]
+craft-testkit = { path = "../testkit" }
+
+[lints]
+workspace = true

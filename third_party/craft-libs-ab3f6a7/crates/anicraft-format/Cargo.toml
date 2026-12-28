@@ -1,0 +1,16 @@
+[package]
+name = "craft-anicraft-format"
+description = "Versioned JSON envelope codec for AniCraft native documents"
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+rust-version = "1.95"
+repository = "https://github.com/Sankasi/sankasi-animate"
+
+[lints]
+workspace = true
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1" }
+
