@@ -1,6 +1,6 @@
 //! OMML into the tree.
 
-use craft_xml::{El, value};
+use craft_xml_ab3f6a7::{El, value};
 
 use super::{measure_twips, on_off};
 use crate::math::{

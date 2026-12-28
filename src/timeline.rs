@@ -845,11 +845,15 @@ pub fn show(app: &mut App, ui: &mut egui::Ui) {
     let ruler_resp = ui.interact(ruler, ui.scope_id().with("ruler"), a11y::pointer_only());
     let playhead = f64::from(app.s.frame + 1);
     ruler_resp.widget_info(|| egui::WidgetInfo::slider(true, playhead, tr!("Playhead (frame ruler)")));
-    if (ruler_resp.clicked() || ruler_resp.dragged())
+    let ruler_pressed = ruler_resp.is_pointer_button_down_on() && ui.input(|inp| inp.pointer.primary_pressed());
+    if (ruler_pressed || ruler_resp.clicked() || ruler_resp.dragged())
         && app.onion_ui.drag.is_none()
         && let Some(p) = ruler_resp.interact_pointer_pos() {
             app.playing = false;
-            app.run("timeline.goto", json!({"frame": playhead_target(frame_at(p.x), app.s.frame_count())}));
+            let target = playhead_target(frame_at(p.x), app.s.frame_count());
+            if app.s.frame != target {
+                app.run("timeline.goto", json!({"frame": target}));
+            }
             // The ruler is no layer's frame: a click or drag on it leaves no frames selected,
             // also when the playhead stays inside the selection (#195, after outside PR #222).
             // The frame keys then act as they do with no selection, as in Animate: F5, Shift+F5
@@ -1656,6 +1660,25 @@ pub fn show(app: &mut App, ui: &mut egui::Ui) {
         }
         cr.context_menu(|ui| {
             ui.set_min_width(220.0);
+            let here = app.s.active_layer().and_then(|l| l.keyframe_at(app.s.frame));
+            let motion = here.is_some_and(|k| k.motion.is_some());
+            let tween = here.and_then(|k| k.tween.as_ref()).map(|t| t.kind);
+            if motion {
+                menus::cmd_item(app, ui, "timeline.create_tween");
+                menus::cmd_item(app, ui, "timeline.remove_tween");
+            } else if let Some(kind) = tween {
+                menus::cmd_item(app, ui, "timeline.create_motion_tween");
+                menus::cmd_item(app, ui, if kind == TweenKind::Shape { "timeline.create_tween" } else { "timeline.create_shape_tween" });
+                menus::cmd_item(app, ui, "timeline.remove_tween");
+            } else {
+                menus::cmd_item(app, ui, "timeline.create_motion_tween");
+                menus::cmd_item(app, ui, "timeline.create_tween");
+                menus::cmd_item(app, ui, "timeline.create_shape_tween");
+                if app.frame_sel.is_some_and(|s| s.has_tweens(&app.s.timeline().layers)) {
+                    menus::cmd_item(app, ui, "timeline.remove_tween");
+                }
+            }
+            ui.separator();
             for id in ["timeline.insert_frame", "timeline.remove_frame", "timeline.insert_keyframe", "timeline.insert_blank_keyframe", "timeline.clear_keyframe"] {
                 menus::cmd_item(app, ui, id);
             }
@@ -1666,25 +1689,22 @@ pub fn show(app: &mut App, ui: &mut egui::Ui) {
             for id in ["timeline.reverse_frames", "timeline.convert_to_frame_by_frame", crate::stagger_ui::COMMAND] {
                 menus::cmd_item(app, ui, id);
             }
-            ui.separator();
             let here = app.s.active_layer().and_then(|l| l.keyframe_at(app.s.frame));
             // A sound on these frames: cut it at the playhead, or shape it (ADR 0039, 0140).
             if here.is_some_and(|k| k.sound.is_some()) {
+                ui.separator();
                 menus::cmd_item(app, ui, "sound.split");
                 if ui.button(tr!("Edit Envelope…")).clicked() {
                     crate::envelope::open(app);
                     ui.close();
                 }
-                ui.separator();
             }
-            let here = app.s.active_layer().and_then(|l| l.keyframe_at(app.s.frame));
-            if here.is_some_and(|k| k.motion.is_some()) {
+            if motion {
+                ui.separator();
                 if ui.button(tr!("Motion Editor")).clicked() {
                     app.show_panel(crate::dock::Panel::MotionEditor);
                     ui.close();
                 }
-                menus::cmd_item(app, ui, "timeline.create_tween");
-                menus::cmd_item(app, ui, "timeline.remove_tween");
                 ui.separator();
                 let (split, join) = motion_cuts(app);
                 if ui.add_enabled(split, egui::Button::new(tr!("Split Motion"))).clicked() {
@@ -1697,30 +1717,16 @@ pub fn show(app: &mut App, ui: &mut egui::Ui) {
                 }
                 return;
             }
-            let tween = here.and_then(|k| k.tween.clone());
-            match tween {
-                Some(t) => {
-                    menus::cmd_item(app, ui, "timeline.create_motion_tween");
-                    menus::cmd_item(app, ui, if t.kind == TweenKind::Shape { "timeline.create_tween" } else { "timeline.create_shape_tween" });
-                    menus::cmd_item(app, ui, "timeline.remove_tween");
-                    ui.separator();
-                    // Eases (ADR 0081): the window, and an ease carried from one tween to another.
-                    if ui.button(tr!("Edit Ease…")).clicked() {
-                        crate::ease_editor::open_here(app);
-                        ui.close();
-                    }
-                    menus::cmd_item(app, ui, "ease.copy");
-                    if app.s.ease_clipboard.is_some() {
-                        menus::cmd_item(app, ui, "ease.paste");
-                    }
+            if tween.is_some() {
+                ui.separator();
+                // Eases (ADR 0081): the window, and an ease carried from one tween to another.
+                if ui.button(tr!("Edit Ease…")).clicked() {
+                    crate::ease_editor::open_here(app);
+                    ui.close();
                 }
-                None => {
-                    menus::cmd_item(app, ui, "timeline.create_motion_tween");
-                    menus::cmd_item(app, ui, "timeline.create_tween");
-                    menus::cmd_item(app, ui, "timeline.create_shape_tween");
-                    if app.frame_sel.is_some_and(|s| s.has_tweens(&app.s.timeline().layers)) {
-                        menus::cmd_item(app, ui, "timeline.remove_tween");
-                    }
+                menus::cmd_item(app, ui, "ease.copy");
+                if app.s.ease_clipboard.is_some() {
+                    menus::cmd_item(app, ui, "ease.paste");
                 }
             }
         });
@@ -3378,6 +3384,25 @@ mod tests {
             }
             assert!(!parent.intersects(eye), "Parenting view ({parent:?}) intersects Hide/Show all layers ({eye:?}) at width {width}");
         }
+    }
+
+    #[test]
+    fn a_ruler_press_moves_the_playhead_before_release() {
+        let ctx = egui::Context::default();
+        let mut app = App::with_context(&ctx, anicraft_engine::Session::default(), Some(std::path::PathBuf::from("unused.png")));
+        app.show_panel(crate::dock::Panel::Timeline);
+        let layer = app.s.layer;
+        app.run("timeline.insert_frame", json!({"layer": layer.0, "frame": 0, "count": 7}));
+        app.s.set_frame(0);
+        settle(&ctx, &mut app);
+        let Some((cells, x0, cell_w, scroll)) = ctx.data(|d| d.get_temp::<(Rect, f32, f32, f32)>(egui::Id::unique("tl_geometry"))) else { panic!("the timeline drew") };
+        let target = 3;
+        let at = pos2(x0 + (target as f32 - scroll + 0.5) * cell_w, cells.top() - RULER_H / 2.0);
+        frame(&ctx, &mut app, vec![Event::PointerMoved(at)], Modifiers::NONE);
+        assert_eq!(app.s.frame, 0, "hovering leaves the playhead in place");
+
+        frame(&ctx, &mut app, vec![button(at, true, Modifiers::NONE)], Modifiers::NONE);
+        assert_eq!(app.s.frame, target, "pressing the ruler moves the playhead before release");
     }
 
     #[test]

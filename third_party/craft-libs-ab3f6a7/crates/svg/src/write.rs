@@ -24,7 +24,7 @@
 
 use std::fmt::{self, Display, Write as _};
 
-pub use craft_xml::Tag;
+pub use craft_xml_ab3f6a7::Tag;
 use kurbo::{BezPath, PathEl, Point};
 
 /// The SVG namespace.
@@ -127,7 +127,7 @@ impl Scene {
     }
 }
 
-fn write_attributes<'a>(mut tag: craft_xml::Tag<'a>, attributes: &'a [Attribute]) -> craft_xml::Tag<'a> {
+fn write_attributes<'a>(mut tag: craft_xml_ab3f6a7::Tag<'a>, attributes: &'a [Attribute]) -> craft_xml_ab3f6a7::Tag<'a> {
     // SVG consumers disagree about duplicate attributes; make the last supplied value win.
     for (index, attribute) in attributes.iter().enumerate() {
         if attributes[index + 1..].iter().any(|later| later.name == attribute.name) {
@@ -280,7 +280,7 @@ pub fn path_data_with_format<T: Display>(path: &BezPath, mut format: impl FnMut(
 /// Whitespace between elements is the caller's: nothing is added unless [`SvgWriter::line`]
 /// is called.
 #[derive(Clone, Debug, Default)]
-pub struct SvgWriter(craft_xml::Writer);
+pub struct SvgWriter(craft_xml_ab3f6a7::Writer);
 
 // A subset ends with `] S? >`; quoted entity values, comments and PIs may contain that text.
 // Scan once without allocations; malformed unterminated constructs remain the caller's error.
@@ -321,7 +321,7 @@ fn closes_internal_subset(internal: &str) -> bool {
 impl SvgWriter {
     /// A document: starts with the XML declaration.
     pub fn new() -> SvgWriter {
-        let mut xml = craft_xml::Writer::new();
+        let mut xml = craft_xml_ab3f6a7::Writer::new();
         xml.decl(false);
         SvgWriter(xml)
     }
@@ -351,7 +351,7 @@ impl SvgWriter {
     /// or `internal` closes the subset outside a quoted value, comment or processing instruction.
     /// The caller still supplies valid DTD declarations; this is not a DTD validator.
     pub fn doctype_internal(&mut self, name: &str, internal: &str, newline: &str) {
-        if !craft_xml::is_name(name) || closes_internal_subset(internal) {
+        if !craft_xml_ab3f6a7::is_name(name) || closes_internal_subset(internal) {
             return;
         }
         let mut out = format!("<!DOCTYPE {name} [");

@@ -13,7 +13,7 @@ use crate::chord::foreign::{Flavor, ForeignError, ReadNote};
 use crate::chord::{Mods, Trigger};
 use crate::import::{ForeignEntry, ForeignKey, ForeignSet};
 use crate::keymap::{CommandKind, Keymap};
-use craft_xml::{Doctype, Event, Limits, Options};
+use craft_xml_ab3f6a7::{Doctype, Event, Limits, Options};
 
 /// A set is a few tens of kilobytes; a larger file is not one and is not parsed.
 // pc: crates/engine/src/kys.rs:26 `MAX_BYTES`.
@@ -99,7 +99,7 @@ pub fn read(text: &str) -> Result<ForeignSet, KysError> {
     let options =
         Options { limits: Limits { max_depth: MAX_DEPTH, ..Limits::DEFAULT }, doctype: Doctype::Reject, strict: true, ..Options::default() };
     let mut events = options.events(text.as_bytes());
-    let not_a_set = |e: craft_xml::Error| KysError::NotASet(e.to_string());
+    let not_a_set = |e: craft_xml_ab3f6a7::Error| KysError::NotASet(e.to_string());
     let (mut depth, mut rooted, mut set_name) = (0_usize, false, None);
     let mut rows: Vec<Row> = Vec::new();
     // The row being read (at depth 2), and the text of the row's own content or of its `<shortcut>` (depth 3).

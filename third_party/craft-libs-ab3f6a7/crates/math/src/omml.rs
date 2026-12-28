@@ -1,7 +1,7 @@
 //! Office Math Markup (OMML, ECMA-376 Part 1 §22.1) read into and written from the equation tree
 //! ([`crate::math`]).
 //!
-//! The reader takes an `m:oMath` element of a [`craft_xml`] tree read with the canonical
+//! The reader takes an `m:oMath` element of a [`craft_xml_ab3f6a7`] tree read with the canonical
 //! prefixes of [`NAMESPACES`] (`m:` for math, `w:` for WordprocessingML, `a:` for DrawingML,
 //! `mc:` for markup compatibility), whatever prefixes the file used; [`parse`] does that for a string. It keeps
 //! the source XML in [`Math::omml`], and the writer writes that back unchanged while the
@@ -11,7 +11,7 @@
 //! DrawingML ones (`a:rPr`, [`write_omath_drawingml`]), as a spreadsheet or presentation shape
 //! holds it.
 
-use craft_xml::{Canonical, El, Options};
+use craft_xml_ab3f6a7::{Canonical, El, Options};
 
 use crate::math::{MNode, Math, MathJc};
 use crate::rgb::Rgb;
@@ -34,7 +34,7 @@ const A_NS_STRICT: &str = "http://purl.oclc.org/ooxml/drawingml/main";
 /// Markup compatibility (`mc:AlternateContent`).
 pub const MC_NS: &str = "http://schemas.openxmlformats.org/markup-compatibility/2006";
 
-/// The canonical prefixes the reader expects, for [`craft_xml::Canonical`].
+/// The canonical prefixes the reader expects, for [`craft_xml_ab3f6a7::Canonical`].
 pub const NAMESPACES: &[(&str, &str)] =
     &[("m", MATH_NS), ("m", MATH_NS_STRICT), ("w", W_NS), ("w", W_NS_STRICT), ("a", A_NS), ("a", A_NS_STRICT), ("mc", MC_NS)];
 
@@ -47,7 +47,7 @@ pub const MAX_ELEMENTS: usize = 250_000;
 /// namespaces; its prefixes are already the canonical ones and are read as written.
 pub fn parse(xml: &str) -> Option<El> {
     let canonical = Canonical::new(NAMESPACES);
-    let limits = craft_xml::Limits { max_nodes: MAX_ELEMENTS.saturating_mul(2), ..craft_xml::Limits::DEFAULT };
+    let limits = craft_xml_ab3f6a7::Limits { max_nodes: MAX_ELEMENTS.saturating_mul(2), ..craft_xml_ab3f6a7::Limits::DEFAULT };
     let first = |root: El| -> Option<El> {
         if matches!(root.name.as_str(), "m:oMath" | "m:oMathPara") {
             return Some(root);
@@ -60,7 +60,7 @@ pub fn parse(xml: &str) -> Option<El> {
 
 /// Kept OMML (canonical prefixes, no declarations) read as written.
 fn parse_kept(xml: &str) -> Option<El> {
-    let limits = craft_xml::Limits { max_nodes: MAX_ELEMENTS.saturating_mul(2), ..craft_xml::Limits::DEFAULT };
+    let limits = craft_xml_ab3f6a7::Limits { max_nodes: MAX_ELEMENTS.saturating_mul(2), ..craft_xml_ab3f6a7::Limits::DEFAULT };
     Options { ns_decls: false, ..Options::default() }.with_limits(limits).parse(xml.as_bytes()).ok()
 }
 
@@ -70,7 +70,7 @@ fn parse_kept(xml: &str) -> Option<El> {
 /// mismatched tag, an unknown entity, markup or text after the element, an `m:oMathPara` that
 /// would be nested in a second one) is written from the nodes instead (wordcraft#6072).
 ///
-/// The strict [`craft_xml`] read bounds the nesting and rejects bad tags, entities and trailing
+/// The strict [`craft_xml_ab3f6a7`] read bounds the nesting and rejects bad tags, entities and trailing
 /// content, but it is lenient about the rest of XML: names that aren't XML names, undeclared
 /// prefixes, two attributes with one expanded name, a `<` in an attribute value, `]]>` in text,
 /// characters XML 1.0 doesn't allow. A conforming parser rejects all of those, so it runs last,
@@ -83,7 +83,7 @@ fn is_well_formed(xml: &str) -> bool {
     let named = xml.strip_prefix("<m:oMath").and_then(|r| r.chars().next()).is_some_and(|c| matches!(c, '>' | ' ' | '\t' | '\r' | '\n'));
     // Both parses are capped as the reader caps what it keeps ([`parse`]): kept OMML can come from
     // a hostile JSON document, and a larger one is written from its nodes.
-    let limits = craft_xml::Limits { max_nodes: MAX_ELEMENTS.saturating_mul(2), ..craft_xml::Limits::DEFAULT };
+    let limits = craft_xml_ab3f6a7::Limits { max_nodes: MAX_ELEMENTS.saturating_mul(2), ..craft_xml_ab3f6a7::Limits::DEFAULT };
     if !named || Options::default().strict().with_limits(limits).parse(xml.as_bytes()).is_err() {
         return false;
     }

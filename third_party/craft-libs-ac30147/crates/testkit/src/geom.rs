@@ -1,6 +1,6 @@
 //! Geometry assertions.
 
-use craft_geom::{BezPath, ParamCurve, PathData, Point, Rect};
+use craft_geom_ac30147::{BezPath, ParamCurve, PathData, Point, Rect};
 use kurbo::{ParamCurveNearest, Shape};
 
 pub fn approx(a: f64, b: f64, eps: f64) -> bool {

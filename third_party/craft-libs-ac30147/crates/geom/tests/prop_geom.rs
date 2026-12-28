@@ -4,8 +4,8 @@
 
 use craft_geom::hit::{distance_to_outline, fill_contains, stroke_contains};
 use craft_geom::{Affine, BezPath, FillRule, PathData, PathEl, Point, Rect, Shape, Vec2, shapes};
-use craft_testkit::geom::{grid, hausdorff, polygon_area, rect_contains, sample, sample_path};
-use craft_testkit::strategies::{arb_closed_shape, arb_convex_polygon, arb_path_data, arb_point, arb_rect, arb_star_polygon, polygon_path};
+use craft_testkit_ac30147::geom::{grid, hausdorff, polygon_area, rect_contains, sample, sample_path};
+use craft_testkit_ac30147::strategies::{arb_closed_shape, arb_convex_polygon, arb_path_data, arb_point, arb_rect, arb_star_polygon, polygon_path};
 use proptest::prelude::*;
 
 fn els_close(a: &BezPath, b: &BezPath, eps: f64) -> bool {
