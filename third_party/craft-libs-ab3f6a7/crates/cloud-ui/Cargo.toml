@@ -7,9 +7,6 @@ repository = "https://github.com/Sankasi/sankasi-animate"
 rust-version = "1.95"
 description = "Share dialog, cloud Open and Save pages, account menu and presence bar for Craft apps, on egui"
 
-[lints]
-workspace = true
-
 [dependencies]
 egui = { version = "0.37", default-features = false }
 # The vendor-neutral vocabulary the share and e-sign dialogs speak. No IO and

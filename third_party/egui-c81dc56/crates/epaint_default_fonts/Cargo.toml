@@ -22,9 +22,6 @@ include = [
   "fonts/UFL.txt",
 ]
 
-[lints]
-workspace = true
-
 [features]
 default = []
 

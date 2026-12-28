@@ -56,6 +56,3 @@ objc2-foundation = { version = "0.3.2", default-features = false, features = ["s
 [features]
 # Locale sorting (`collate`), with ICU4X collation data for the suite's locales embedded.
 collate = ["dep:icu_collator", "icu_provider/serde", "icu_provider_blob/alloc"]
-
-[lints]
-workspace = true

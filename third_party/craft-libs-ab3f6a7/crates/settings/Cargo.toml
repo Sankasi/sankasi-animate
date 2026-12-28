@@ -8,9 +8,6 @@ rust-version = "1.95"
 repository = "https://github.com/Sankasi/sankasi-animate"
 description = "Shared settings storage for the Craft suite: platform folders, config.toml, atomic saves, recovery and migration"
 
-[lints]
-workspace = true
-
 [features]
 # The in-memory `SettingsFiles` for tests in other crates (`craft_settings::testing`).
 testing = []

@@ -13,9 +13,6 @@ autotests = false
 # screen tests in tests/it.
 harness = false
 
-[lints]
-workspace = true
-
 [dependencies]
 kurbo = { version = "0.13", optional = true }
 miniz_oxide = { version = "0.8", optional = true }

@@ -8,9 +8,6 @@ repository = "https://github.com/Sankasi/sankasi-animate"
 rust-version = "1.95"
 publish = false
 
-[lints]
-workspace = true
-
 [lib]
 test = false
 doctest = false

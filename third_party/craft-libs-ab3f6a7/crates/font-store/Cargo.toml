@@ -40,6 +40,3 @@ wuff = { version = "0.2.9", default-features = false, features = ["brotli"] }
 
 [dev-dependencies]
 write-fonts = "0.54"
-
-[lints]
-workspace = true

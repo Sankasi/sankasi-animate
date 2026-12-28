@@ -7,9 +7,6 @@ license = "MIT OR Apache-2.0"
 rust-version = "1.95"
 repository = "https://github.com/Sankasi/sankasi-animate"
 
-[lints]
-workspace = true
-
 [features]
 default = []
 # Encode and decode rows of blocks (and mip levels) on several threads.

@@ -7,9 +7,6 @@ rust-version = "1.95"
 repository = "https://github.com/Sankasi/sankasi-animate"
 description = "The shared services of a Craft app (identity, language, settings sections, commands, jobs), installed once and read by every library feature"
 
-[lints]
-workspace = true
-
 [dependencies]
 bitflags = { version = "2" }
 craft-i18n = { path = "../i18n" }

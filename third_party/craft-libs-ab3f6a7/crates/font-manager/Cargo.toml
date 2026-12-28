@@ -66,6 +66,3 @@ name = "it"
 path = "tests/it/main.rs"
 harness = false
 required-features = ["suite"]
-
-[lints]
-workspace = true

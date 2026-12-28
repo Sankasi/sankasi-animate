@@ -31,6 +31,3 @@ rayon = { version = "1" }
 craft-testkit = { path = "../testkit" }
 proptest = { version = "1.7" }
 craft-psd = { path = ".", features = ["test-support"] }
-
-[lints]
-workspace = true

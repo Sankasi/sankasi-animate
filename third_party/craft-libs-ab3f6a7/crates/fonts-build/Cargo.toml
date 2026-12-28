@@ -19,6 +19,3 @@ craft-font-subset = { optional = true, path = "../font-subset" }
 
 [dev-dependencies]
 craft-fonts-build-consumer = { path = "tests/consumer" }
-
-[lints]
-workspace = true

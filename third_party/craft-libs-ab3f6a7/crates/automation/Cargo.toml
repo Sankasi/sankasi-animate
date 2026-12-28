@@ -13,9 +13,6 @@ autotests = false
 # screen tests in tests/it.
 harness = false
 
-[lints]
-workspace = true
-
 [features]
 suite = ["screen-testing", "craft-ui/suite"]
 default = []

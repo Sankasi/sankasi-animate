@@ -11,9 +11,6 @@ description = "The app shell and title bar of the craft UI library, and its efra
 # Every test lives in the `it` integration binary.
 test = false
 
-[lints]
-workspace = true
-
 [features]
 suite = ["testing", "craft-ui-panels/suite"]
 default = []

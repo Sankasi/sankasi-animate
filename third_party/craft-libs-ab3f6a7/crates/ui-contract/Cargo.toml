@@ -14,9 +14,6 @@ reads = ["crates/font-subset/tests/data/orbitron/Orbitron[wght].ttf"]
 # Every test lives in the `it` integration binary.
 test = false
 
-[lints]
-workspace = true
-
 [features]
 default = []
 # `craft_ui::testing`: the fixture and helpers used by application tests.

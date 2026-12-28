@@ -12,9 +12,6 @@ autotests = false
 # Every test lives in the `it` integration binary, so `cargo test` builds the library once.
 test = false
 
-[lints]
-workspace = true
-
 [features]
 suite = ["testing", "craft-ui-contract/suite", "craft-ui-widgets/suite", "craft-ui-panels/suite", "craft-ui-canvas/suite", "craft-ui-patterns/suite", "craft-ui-shell/suite"]
 default = []

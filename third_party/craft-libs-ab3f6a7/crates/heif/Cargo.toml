@@ -34,6 +34,3 @@ metadata = []
 test-support = []
 # The former name of `test-support`, kept until every crate that enables it uses `test-support`.
 testdata = ["test-support"]
-
-[lints]
-workspace = true

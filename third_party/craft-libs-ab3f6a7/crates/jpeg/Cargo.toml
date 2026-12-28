@@ -8,9 +8,6 @@ license = "MIT OR Apache-2.0"
 rust-version = "1.95"
 repository = "https://github.com/Sankasi/sankasi-animate"
 
-[lints]
-workspace = true
-
 [dependencies]
 thiserror = { version = "2" }
 rayon = { version = "1", optional = true }

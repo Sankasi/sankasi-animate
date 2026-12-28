@@ -11,9 +11,6 @@ description = "Ready-made dialogs, presets, preferences and dock patterns of the
 # Every test lives in the `it` integration binary.
 test = false
 
-[lints]
-workspace = true
-
 [features]
 suite = ["testing", "craft-ui-panels/suite"]
 default = []

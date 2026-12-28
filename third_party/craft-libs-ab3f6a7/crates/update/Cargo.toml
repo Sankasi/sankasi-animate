@@ -19,9 +19,6 @@ harness = false
 name = "release_build"
 path = "tests/release_build.rs"
 
-[lints]
-workspace = true
-
 [features]
 suite = ["screen-testing", "craft-ui/suite"]
 # Opt-in migration of first party Flatpak bundles to the ArtCraft OCI remote.

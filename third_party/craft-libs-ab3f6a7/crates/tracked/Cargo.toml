@@ -7,10 +7,6 @@ rust-version = "1.95"
 repository = "https://github.com/Sankasi/sankasi-animate"
 description = "Tracked<T>: app data whose every write moves a revision, so a reader compares two integers instead of the data"
 
-[lints]
-workspace = true
-
-# No dependencies but an optional serde, so engine crates can hold and move a revision without the UI.
 [dependencies]
 serde = { version = "1", features = ["derive"], optional = true }
 

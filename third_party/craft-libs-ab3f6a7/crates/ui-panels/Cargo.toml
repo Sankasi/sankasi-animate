@@ -11,9 +11,6 @@ description = "Sections, dialogs, docking and rails of the craft UI library"
 # Every test lives in the `it` integration binary.
 test = false
 
-[lints]
-workspace = true
-
 [features]
 suite = ["testing", "craft-ui-widgets/suite"]
 default = []

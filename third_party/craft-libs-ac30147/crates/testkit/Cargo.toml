@@ -82,6 +82,3 @@ required-features = ["mcp"]
 name = "mcp_child"
 harness = false
 required-features = ["mcp"]
-
-[lints]
-workspace = true

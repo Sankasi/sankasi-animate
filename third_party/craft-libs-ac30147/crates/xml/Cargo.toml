@@ -7,9 +7,6 @@ license = "MIT OR Apache-2.0"
 rust-version = "1.95"
 repository = "https://github.com/Sankasi/sankasi-animate"
 
-[lints]
-workspace = true
-
 [dependencies]
 quick-xml = { version = "0.41", default-features = false }
 thiserror = { version = "2" }

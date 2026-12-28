@@ -19,6 +19,3 @@ craft-testkit = { path = "../testkit" }
 rustybuzz = "0.20.1"
 serde_json = "1"
 wuff = "0.2.9"
-
-[lints]
-workspace = true

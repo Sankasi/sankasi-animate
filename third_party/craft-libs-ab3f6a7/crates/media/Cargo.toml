@@ -11,9 +11,6 @@ repository = "https://github.com/Sankasi/sankasi-animate"
 [package.metadata.docs.rs]
 all-features = true
 
-[lints]
-workspace = true
-
 [features]
 default = ["isobmff"]
 bitstream = []

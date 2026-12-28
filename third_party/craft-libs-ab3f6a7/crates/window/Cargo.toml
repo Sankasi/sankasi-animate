@@ -53,6 +53,3 @@ tempfile = "3"
 
 [target.'cfg(windows)'.dev-dependencies]
 winsafe = { version = "0.0.29", default-features = false, features = ["gui"] }
-
-[lints]
-workspace = true

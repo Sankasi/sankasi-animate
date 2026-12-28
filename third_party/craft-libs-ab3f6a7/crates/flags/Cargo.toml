@@ -7,9 +7,6 @@ rust-version = "1.95"
 repository = "https://github.com/Sankasi/sankasi-animate"
 description = "Feature flags shared by the Craft apps and the ArtCraft Launcher: one per-user file, an environment override, off by default"
 
-[lints]
-workspace = true
-
 [dependencies]
 toml_edit = { version = "0.25" }
 

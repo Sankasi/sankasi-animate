@@ -7,9 +7,6 @@ license = "MIT OR Apache-2.0"
 rust-version = "1.95"
 repository = "https://github.com/Sankasi/sankasi-animate"
 
-[lints]
-workspace = true
-
 [dependencies]
 # CCITT Group 4 encoding (ITU-T T.6). MIT.
 fax = "0.2.7"

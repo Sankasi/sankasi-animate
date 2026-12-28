@@ -7,9 +7,6 @@ license = "MIT OR Apache-2.0"
 rust-version = "1.95"
 repository = "https://github.com/Sankasi/sankasi-animate"
 
-[lints]
-workspace = true
-
 [dependencies]
 # The DOS code pages (IBM437, IBM850…), which the WHATWG standard leaves out.
 craft-codepage = { path = "../codepage" }

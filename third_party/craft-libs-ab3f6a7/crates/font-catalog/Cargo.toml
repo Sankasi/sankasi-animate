@@ -38,6 +38,3 @@ craft-font-os-windows = { features = ["test-support"], path = "../font-os-window
 
 [package.metadata.craft]
 reads = ["crates/font-subset/tests/data/ubuntu/Ubuntu-Regular.ttf"]
-
-[lints]
-workspace = true

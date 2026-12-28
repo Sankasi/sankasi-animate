@@ -11,11 +11,6 @@ repository = "https://github.com/Sankasi/sankasi-animate"
 [package.metadata.docs.rs]
 all-features = true
 
-[lints]
-workspace = true
-
-# Files of other crates that this crate's build or tests read. CI selects this crate's tests
-# when one of them changes (craft-common-actions' select-platforms).
 [package.metadata.craft]
 reads = [
     "crates/jpeg/tests/data/testorig-huffman-progressive.jpg",

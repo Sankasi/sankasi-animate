@@ -11,9 +11,6 @@ description = "Pure-Rust ICC v2/v4 colour management: profile parsing and writin
 # FOGRA52 data in `data/` ships, since `measured` embeds it.
 exclude = ["tests/data", "tests/fogra39.rs"]
 
-[lints]
-workspace = true
-
 [dependencies]
 md5 = { package = "md-5", version = "0.10", default-features = false }
 serde = { version = "1", features = ["derive"], optional = true }

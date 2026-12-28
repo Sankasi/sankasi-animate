@@ -8,9 +8,6 @@ rust-version = "1.95"
 repository = "https://github.com/Sankasi/sankasi-animate"
 description = "Small platform lifecycle services for the Craft suite"
 
-[lints]
-workspace = true
-
 [features]
 default = ["watch-events"]
 # `appearance`: also Windows' UI settings and macOS' accessibility display setting (reduced motion).
