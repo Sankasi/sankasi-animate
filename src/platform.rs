@@ -419,7 +419,7 @@ pub fn config_dir_for(os: Os, portable: Option<&Path>, env: &dyn Fn(&str) -> Opt
         Os::Mac => env("HOME").map(|p| p.join("Library").join("Application Support").join("Animate")), // i18n-exempt: folder names
         // A web page has no folders: settings go to browser storage (`load_settings`).
         Os::Web => None,
-        Os::Linux | Os::Other => env("XDG_CONFIG_HOME").or_else(|| env("HOME").map(|h| h.join(".config"))).map(|p| p.join("anicraft")),
+        Os::Linux | Os::Other => env("XDG_CONFIG_HOME").or_else(|| env("HOME").map(|h| h.join(".config"))).map(|p| p.join("sankasi-animate")),
     }
 }
 
@@ -565,7 +565,7 @@ pub fn guide_dir() -> PathBuf {
             Os::Windows => env("LOCALAPPDATA").map(|p| p.join("Animate")),
             Os::Mac => env("HOME").map(|p| p.join("Library").join("Caches").join("Animate")), // i18n-exempt: folder names
             Os::Web => None,
-            Os::Linux | Os::Other => env("XDG_CACHE_HOME").or_else(|| env("HOME").map(|h| h.join(".cache"))).map(|p| p.join("anicraft")),
+            Os::Linux | Os::Other => env("XDG_CACHE_HOME").or_else(|| env("HOME").map(|h| h.join(".cache"))).map(|p| p.join("sankasi-animate")),
         },
     };
     cache.unwrap_or_else(|| std::env::temp_dir().join("Animate")).join(format!("guide-{}", env!("CARGO_PKG_VERSION"))) // i18n-exempt: a folder name
@@ -1739,7 +1739,7 @@ mod tests {
         };
         assert_eq!(config_dir_for(Os::Windows, None, &env), Some(PathBuf::from("C:/Users/ana/AppData/Roaming/Animate")));
         assert_eq!(config_dir_for(Os::Mac, None, &env), Some(PathBuf::from("/home/ana/Library/Application Support/Animate")));
-        assert_eq!(config_dir_for(Os::Linux, None, &env), Some(PathBuf::from("/home/ana/.config/anicraft")));
+        assert_eq!(config_dir_for(Os::Linux, None, &env), Some(PathBuf::from("/home/ana/.config/sankasi-animate")));
         assert_eq!(config_dir_for(Os::Web, None, &env), None);
         let data = Path::new("D:/Tools/Animate/data");
         for os in [Os::Windows, Os::Mac, Os::Linux] {

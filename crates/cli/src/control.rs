@@ -59,7 +59,7 @@ pub fn settings_dir() -> Option<PathBuf> {
     } else if cfg!(target_os = "macos") {
         env("HOME").map(|p| p.join("Library").join("Application Support").join("Animate"))
     } else {
-        env("XDG_CONFIG_HOME").or_else(|| env("HOME").map(|h| h.join(".config"))).map(|p| p.join("anicraft"))
+        env("XDG_CONFIG_HOME").or_else(|| env("HOME").map(|h| h.join(".config"))).map(|p| p.join("sankasi-animate"))
     }
 }
 
