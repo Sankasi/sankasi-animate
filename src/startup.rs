@@ -238,8 +238,8 @@ const STARTED_AFTER: u32 = 3;
 /// A note goes in the log when the window still isn't up after this long.
 const SLOW_START_SECS: u64 = 20;
 
-const LOG_NAME: &str = "anicraft.log";
-const PREVIOUS_LOG_NAME: &str = "anicraft.previous.log";
+const LOG_NAME: &str = "sankasi-animate.log";
+const PREVIOUS_LOG_NAME: &str = "sankasi-animate.previous.log";
 const MARKER_NAME: &str = "starting";
 const LOST_NAME: &str = "graphics-lost";
 const DIED_NAME: &str = "start-died";
@@ -258,7 +258,7 @@ static CURRENT: Mutex<Option<(Attempt, WindowBackend)>> = Mutex::new(None);
 /// The window closed to open again another way (ADR 0092), with the document to open then.
 static REOPEN: Mutex<Option<Vec<PathBuf>>> = Mutex::new(None);
 
-/// Opens the log in `dir` for this run (the previous run's becomes `anicraft.previous.log`) and
+/// Opens the log in `dir` for this run (the previous run's becomes `sankasi-animate.previous.log`) and
 /// returns the attempts to try last: the one an earlier session lost its graphics device in (for
 /// [`LOST_STARTS`] starts, ADR 0092), then the ones a start died in (for [`DIED_STARTS`]
 /// starts), the previous start's last of all if its marker is still there. Panics are written
