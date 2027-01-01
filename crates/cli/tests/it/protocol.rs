@@ -197,7 +197,7 @@ fn settings_dir(dir: &std::path::Path) -> std::path::PathBuf {
     } else if cfg!(target_os = "macos") {
         dir.join("Library").join("Application Support").join("Animate")
     } else {
-        dir.join("anicraft")
+        dir.join("sankasi-animate")
     }
 }
 
