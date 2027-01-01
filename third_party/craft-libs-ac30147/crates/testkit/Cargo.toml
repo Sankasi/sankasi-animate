@@ -60,6 +60,9 @@ process-wrap = { version = "11.0.0", default-features = false, features = ["std"
 
 [dev-dependencies]
 tempfile = "3"
+# This crate's own tests and doc examples import it as `craft_testkit`; the
+# package name carries the tree suffix, so alias it under the short name here.
+craft_testkit = { package = "craft-testkit-ac30147", path = "." }
 
 [[test]]
 name = "log_thread"
