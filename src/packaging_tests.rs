@@ -58,7 +58,7 @@ fn every_openable_document_type_is_registered() {
     let mime = read(&format!("packaging/linux/{APP_ID}.mime.xml"));
     let desktop_types = desktop_value(&read(&format!("packaging/linux/{APP_ID}.desktop")), "MimeType").unwrap_or_default();
     for ext in extensions.iter().filter(|e| !OPENED_NOT_CLAIMED.contains(e)) {
-        assert!(wxs.contains(&format!("SupportedTypes\" Name=\".{ext}\"")), "Windows: .{ext} is not in Open with");
+        assert!(wxs.contains(&format!("SupportedTypes Name=\".{ext}\"")), "Windows: .{ext} is not in Open with");
         assert!(plist.contains(&format!("<array><string>{ext}</string></array>")), "macOS: .{ext} has no type declaration");
         let glob = format!("<glob pattern=\"*.{ext}\"");
         let at = mime.find(&glob).unwrap_or_else(|| panic!("Linux: no MIME type has *.{ext}"));
