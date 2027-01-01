@@ -846,7 +846,7 @@ pub fn stable_services_allowed() -> bool {
 #[cfg(not(target_arch = "wasm32"))]
 pub fn viewport(b: egui::ViewportBuilder) -> egui::ViewportBuilder {
     // The Wayland app_id / X11 class: docks match it to the installed desktop entry
-    // (packaging/linux/ai.storyteller.anicraft.desktop) for the icon and the launcher. Nightly
+    // (packaging/linux/sankasi-animate.desktop) for the icon and the launcher. Nightly
     // has its own id, so window rules and docks never group the two.
     chrome(OS, b.with_app_id(app_id()).with_icon(app_icon()))
 }
@@ -1454,8 +1454,8 @@ mod profile_tests {
     /// matches bundles and assets by the first, and docks, taskbars and window rules by the second.
     #[test]
     fn the_nightly_package_and_window_identities_are_distinct_and_leave_stable_alone() {
-        assert_eq!(APP_ID, "ai.storyteller.anicraft");
-        assert_eq!(APP_ID_NIGHTLY_PACKAGE, "ai.storyteller.anicraft.nightly");
+        assert_eq!(APP_ID, "sankasi-animate");
+        assert_eq!(APP_ID_NIGHTLY_PACKAGE, "sankasi-animate.nightly");
         assert_eq!(app_id_for(LaunchIdentity::Stable), APP_ID);
         assert_eq!(app_id_for(LaunchIdentity::NightlyV1), APP_ID_NIGHTLY);
         assert_ne!(APP_ID_NIGHTLY, APP_ID);

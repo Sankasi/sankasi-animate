@@ -346,6 +346,14 @@ pub fn save(doc: &Document, path: &std::path::Path) -> Result<(), EngineError> {
         let _ = crate::vfs::remove_file(&tmp);
         return Err(e.into());
     }
+    // The rename itself must reach the disk too: a power cut right after it could otherwise
+    // lose the new name (and with it the only copy) while the old file is already gone.
+    // Best effort: some file systems (and Windows) refuse to open a folder for syncing.
+    if let Some(parent) = path.parent().filter(|p| !p.as_os_str().is_empty()) {
+        if let Ok(dir) = std::fs::File::open(parent) {
+            let _ = dir.sync_all();
+        }
+    }
     Ok(())
 }
 
@@ -386,6 +394,22 @@ mod tests {
             let back = from_json(&to_json(&d).unwrap()).unwrap();
             assert_eq!(back.stage.background.r, 0.0);
         }
+    }
+
+    #[test]
+    fn a_failed_rename_leaves_the_old_file_and_no_temp_behind() {
+        // The target is a non-empty folder: the rename of the finished temp file fails,
+        // so the old file must be exactly as it was, with no temp left beside it.
+        let dir = std::env::temp_dir().join(format!("anicraft-format-save-{}-{}", std::process::id(), crate::vfs::random_suffix()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let path = dir.join("doc.anicraft");
+        std::fs::create_dir(&path).unwrap();
+        std::fs::write(path.join("keep.txt"), b"old").unwrap();
+        assert!(save(&sample::demo(), &path).is_err());
+        assert_eq!(std::fs::read(path.join("keep.txt")).unwrap(), b"old");
+        let left: Vec<_> = std::fs::read_dir(&dir).unwrap().filter_map(|e| e.ok()).map(|e| e.file_name().to_string_lossy().into_owned()).collect();
+        assert_eq!(left, ["doc.anicraft"], "no temp file left beside the target: {left:?}");
+        std::fs::remove_dir_all(&dir).ok();
     }
 
     #[test]
