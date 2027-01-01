@@ -2657,6 +2657,7 @@ name = "craft-testkit-ac30147"
 version = "0.1.0"
 dependencies = [
  "craft-geom-ac30147",
+ "craft-testkit-ac30147",
  "kurbo",
  "libc",
  "log",
