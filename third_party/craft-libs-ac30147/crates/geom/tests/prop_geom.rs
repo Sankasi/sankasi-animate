@@ -2,8 +2,8 @@
 // Integration tests: unwrapping and panicking on failure is fine here, unlike in shipped code (AGENTS.md › Robustness).
 #![allow(clippy::unwrap_used, clippy::expect_used, clippy::panic)]
 
-use craft_geom::hit::{distance_to_outline, fill_contains, stroke_contains};
-use craft_geom::{Affine, BezPath, FillRule, PathData, PathEl, Point, Rect, Shape, Vec2, shapes};
+use craft_geom_ac30147::hit::{distance_to_outline, fill_contains, stroke_contains};
+use craft_geom_ac30147::{Affine, BezPath, FillRule, PathData, PathEl, Point, Rect, Shape, Vec2, shapes};
 use craft_testkit_ac30147::geom::{grid, hausdorff, polygon_area, rect_contains, sample, sample_path};
 use craft_testkit_ac30147::strategies::{arb_closed_shape, arb_convex_polygon, arb_path_data, arb_point, arb_rect, arb_star_polygon, polygon_path};
 use proptest::prelude::*;
@@ -187,7 +187,7 @@ proptest! {
         let sp = &p.subpaths[pick % p.subpaths.len()];
         let n = sp.anchors.len();
         let pieces = sp.cut_at(&cuts);
-        let segs = |s: &craft_geom::SubPath| (0..s.segment_count()).map(|i| s.segment(i)).collect::<Vec<_>>();
+        let segs = |s: &craft_geom_ac30147::SubPath| (0..s.segment_count()).map(|i| s.segment(i)).collect::<Vec<_>>();
         let mut want = segs(sp);
         if pieces.len() > 1 || pieces.first().is_some_and(|q| q.closed != sp.closed) {
             prop_assert!(pieces.iter().all(|q| !q.closed && q.anchors.len() >= 2));
@@ -200,7 +200,7 @@ proptest! {
         prop_assert_eq!(pieces.iter().flat_map(segs).collect::<Vec<_>>(), want);
         let mut s = sp.clone();
         let i = pick % n.max(1);
-        let corner = s.anchors.get(i).is_some_and(|a| a.kind == craft_geom::AnchorKind::Corner);
+        let corner = s.anchors.get(i).is_some_and(|a| a.kind == craft_geom_ac30147::AnchorKind::Corner);
         if s.smooth_anchor(i) && corner {
             let a = s.anchors[i];
             let (u, v) = (a.h_in - a.p, a.h_out - a.p);
