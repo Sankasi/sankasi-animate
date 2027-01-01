@@ -5439,6 +5439,15 @@ impl eframe::App for App {
         }
     }
 
+    /// The window's background: opaque, in the theme's panel colour. eframe's default
+    /// clear colour has alpha 180, which lets the desktop wallpaper show through wherever
+    /// a panel fill is skipped (the stage before its first tile, a resize) — the window's
+    /// middle looked empty and see-through on a real PC.
+    fn clear_color(&self, visuals: &egui::Visuals) -> [f32; 4] {
+        let [r, g, b, _] = visuals.window_fill.to_srgba_unmultiplied();
+        egui::Color32::from_rgba_unmultiplied(r, g, b, 255).to_normalized_gamma_f32()
+    }
+
     fn ui(&mut self, ui: &mut egui::Ui, frame: &mut eframe::Frame) {
         #[cfg(not(target_arch = "wasm32"))]
         if frame.wgpu_render_state().is_some() {

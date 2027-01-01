@@ -856,14 +856,17 @@ pub fn viewport(b: egui::ViewportBuilder) -> egui::ViewportBuilder {
 /// (#187), so use the standard frame until we can position the native traffic lights explicitly.
 #[cfg_attr(target_arch = "wasm32", allow(dead_code))]
 fn chrome(_os: Os, b: egui::ViewportBuilder) -> egui::ViewportBuilder {
-    b
+    // The window is opaque: the clear colour and every panel fill are opaque, so the desktop
+    // never shows through the middle of the window (a transparent surface would let the
+    // wallpaper through wherever a fill was skipped, e.g. before the first stage tile).
+    b.with_transparent(false)
 }
 
 /// Another window of the app (Test Movie, ADR 0062): the same app id, so docks and taskbars group
 /// it with the editor, and the same icon. Native frames everywhere.
 pub fn secondary_window(b: egui::ViewportBuilder) -> egui::ViewportBuilder {
     #[cfg(not(target_arch = "wasm32"))]
-    return b.with_app_id(app_id()).with_icon(app_icon());
+    return b.with_transparent(false).with_app_id(app_id()).with_icon(app_icon());
     #[cfg(target_arch = "wasm32")]
     b
 }
@@ -1498,6 +1501,7 @@ mod tests {
         assert_eq!(mac.titlebar_shown, None);
         assert_eq!(mac.title_shown, None);
         assert_eq!(chrome(Os::Windows, egui::ViewportBuilder::default()).fullsize_content_view, None, "native frame");
+        assert_eq!(chrome(Os::Linux, egui::ViewportBuilder::default()).transparent, Some(false), "the window is opaque, so the wallpaper never shows through it");
         assert_eq!(menu_inset(), 0.0);
     }
 

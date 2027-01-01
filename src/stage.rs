@@ -1259,8 +1259,10 @@ pub fn show(app: &mut App, ui: &mut egui::Ui) {
 
     // ---- render the frame -----------------------------------------------------------------
     painter.rect_filled(stage_rect.translate(vec2(3.0, 4.0)), 0.0, T.stage_shadow);
-    // Stage colour first, so a picture still rendering never shows as a hole.
-    painter.rect_filled(stage_rect, 0.0, crate::theme::to_color32(stage_colour(app)));
+    // Stage colour first, so a picture still rendering never shows as a hole. Opaque in the
+    // editor whatever the document's stage background alpha is (exports keep the real alpha):
+    // a transparent fill here let the desktop wallpaper show through the stage's middle.
+    painter.rect_filled(stage_rect, 0.0, crate::theme::to_color32(stage_colour(app).with_alpha(1.0)));
     if !preview && crate::rulers::grid_under(app) {
         crate::rulers::paint_grid(app, &painter, geo, stage_rect, ppp);
     }
