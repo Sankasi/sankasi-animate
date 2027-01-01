@@ -1,6 +1,6 @@
 //! Escaping, serialising, the writer, and what a round trip keeps.
 
-use craft_xml::{El, Node, Options, Writer, is_xml_char, parse};
+use craft_xml_ab3f6a7::{El, Node, Options, Writer, is_xml_char, parse};
 
 /// Reads keeping everything the tree can hold.
 fn full() -> Options<'static> {
