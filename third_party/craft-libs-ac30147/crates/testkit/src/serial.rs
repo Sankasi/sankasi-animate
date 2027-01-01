@@ -4,7 +4,7 @@
 //! one takes a [`TestLock`] for its whole run:
 //!
 //! ```
-//! use craft_testkit::serial::TestLock;
+//! use craft_testkit_ac30147::serial::TestLock;
 //!
 //! static FILES: TestLock = TestLock::new();
 //!

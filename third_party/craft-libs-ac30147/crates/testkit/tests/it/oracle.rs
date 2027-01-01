@@ -1,6 +1,6 @@
 #![cfg(not(any(target_arch = "wasm32", target_os = "espidf")))]
 
-use craft_testkit::oracle::{self, Outcome};
+use craft_testkit_ac30147::oracle::{self, Outcome};
 use std::cell::Cell;
 use std::process::{Command, Output};
 
@@ -16,14 +16,14 @@ const MISSING: &str = "craft-testkit-no-such-oracle-binary";
 
 #[test]
 fn require_oracle_returns_from_the_test_when_the_program_is_missing() {
-    let _oracle = craft_testkit::require_oracle!(oracle::find(MISSING, "--version"), UNSET_REQUIRED_VAR);
+    let _oracle = craft_testkit_ac30147::require_oracle!(oracle::find(MISSING, "--version"), UNSET_REQUIRED_VAR);
     panic!("require_oracle! must return before this line when the program is missing");
 }
 
 #[test]
 fn require_oracle_returns_the_given_value_when_the_program_is_missing() {
     fn probe() -> u32 {
-        let _oracle = craft_testkit::require_oracle!(oracle::find(MISSING, "--version"), UNSET_REQUIRED_VAR, 7);
+        let _oracle = craft_testkit_ac30147::require_oracle!(oracle::find(MISSING, "--version"), UNSET_REQUIRED_VAR, 7);
         0
     }
     assert_eq!(probe(), 7);
@@ -32,7 +32,7 @@ fn require_oracle_returns_the_given_value_when_the_program_is_missing() {
 #[test]
 fn require_oracle_evaluates_the_required_variable_once() {
     fn probe(calls: &Cell<u32>) -> u32 {
-        let _oracle = craft_testkit::require_oracle!(
+        let _oracle = craft_testkit_ac30147::require_oracle!(
             oracle::find(MISSING, "--version"),
             {
                 calls.set(calls.get() + 1);
@@ -50,13 +50,13 @@ fn require_oracle_evaluates_the_required_variable_once() {
 #[test]
 #[should_panic(expected = "oracle setup failed")]
 fn require_oracle_fails_the_test_on_an_invalid_name() {
-    let _oracle = craft_testkit::require_oracle!(oracle::find("../escape", "--version"), UNSET_REQUIRED_VAR);
+    let _oracle = craft_testkit_ac30147::require_oracle!(oracle::find("../escape", "--version"), UNSET_REQUIRED_VAR);
 }
 
 #[test]
 #[should_panic(expected = "cannot name a variable")]
 fn require_oracle_fails_the_test_on_an_invalid_required_variable_name() {
-    let _oracle = craft_testkit::require_oracle!(oracle::find(MISSING, "--version"), "CRAFT=REQUIRED");
+    let _oracle = craft_testkit_ac30147::require_oracle!(oracle::find(MISSING, "--version"), "CRAFT=REQUIRED");
 }
 
 #[test]
@@ -73,7 +73,7 @@ fn child_requires_a_missing_oracle() {
     if std::env::var_os(CHILD_CASE).is_none() {
         return;
     }
-    let _oracle = craft_testkit::require_oracle!(oracle::find(MISSING, "--version"), CHILD_REQUIRED_VAR);
+    let _oracle = craft_testkit_ac30147::require_oracle!(oracle::find(MISSING, "--version"), CHILD_REQUIRED_VAR);
     eprintln!("{RETURNED}");
 }
 

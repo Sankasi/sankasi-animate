@@ -2,7 +2,7 @@ use std::io::{BufRead, Write};
 use std::process::ExitCode;
 use std::time::Duration;
 
-use craft_testkit::mcp::{McpChild, McpError, McpLimits, PROTOCOL_VERSION};
+use craft_testkit_ac30147::mcp::{McpChild, McpError, McpLimits, PROTOCOL_VERSION};
 use serde_json::{Value, json};
 
 /// The server the child acts as.

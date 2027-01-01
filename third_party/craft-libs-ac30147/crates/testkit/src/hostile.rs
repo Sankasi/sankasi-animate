@@ -64,7 +64,7 @@ const EXTREMES: [u64; 8] = [0, 1, 0x7F, 0x80, 0xFF, 0xFFFF, 0x8000_0000, u64::MA
 /// The xorshift64* generator behind [`mutations`].
 ///
 /// ```
-/// use craft_testkit::hostile::Rng;
+/// use craft_testkit_ac30147::hostile::Rng;
 ///
 /// let mut rng = Rng(1);
 /// assert_eq!(rng.next_u64(), 0x47E4_CE4B_896C_DD1D);
@@ -101,7 +101,7 @@ pub struct Mutation {
 /// An empty seed yields no copies, since there is no byte to edit.
 ///
 /// ```
-/// use craft_testkit::hostile::mutations;
+/// use craft_testkit_ac30147::hostile::mutations;
 ///
 /// let all: Vec<_> = mutations(&[0, 1, 2, 3], 2).collect();
 /// assert_eq!(all[1].label, "trunc2");
@@ -192,7 +192,7 @@ impl ExactSizeIterator for Mutations<'_> {}
 ///
 /// ```
 /// use std::time::Duration;
-/// use craft_testkit::hostile::HammerConfig;
+/// use craft_testkit_ac30147::hostile::HammerConfig;
 ///
 /// // 2,000 rounds, times CRAFT_HOSTILE_MULT when it is set; 5 s per case, or CRAFT_TEST_TIMEOUT_SECS.
 /// let config = HammerConfig::new("png seed 3", 2_000);
@@ -200,7 +200,7 @@ impl ExactSizeIterator for Mutations<'_> {}
 /// // The app's own variables instead.
 /// let config = HammerConfig::new("mxf primer", 5_000)
 ///     .with_multiplier_variable("CRAFT_MEDIA_HOSTILE_MULT")
-///     .with_timeout(craft_testkit::DeadlineLimit::new(Duration::from_secs(5)).with_variable("FILMCRAFT_HOSTILE_TIMEOUT_SECS"));
+///     .with_timeout(craft_testkit_ac30147::DeadlineLimit::new(Duration::from_secs(5)).with_variable("FILMCRAFT_HOSTILE_TIMEOUT_SECS"));
 /// assert_eq!(config.multiplier_variable(), "CRAFT_MEDIA_HOSTILE_MULT");
 /// ```
 #[cfg(not(target_arch = "wasm32"))]
@@ -354,7 +354,7 @@ fn parse_multiplier(value: &str) -> Result<usize, &'static str> {
 /// variable, when the value is not a whole number above zero.
 ///
 /// ```
-/// let step = craft_testkit::hostile::divisor();
+/// let step = craft_testkit_ac30147::hostile::divisor();
 /// let positions: Vec<usize> = (0..64).filter(|i| (i + 3) % step == 0).collect();
 /// assert!(!positions.is_empty());
 /// ```
@@ -400,7 +400,7 @@ fn read_variable(name: &str) -> Option<OsString> {
 /// cases, fails the test before `parse` is called.
 ///
 /// ```
-/// use craft_testkit::hostile::{HammerConfig, hammer};
+/// use craft_testkit_ac30147::hostile::{HammerConfig, hammer};
 ///
 /// hammer(&HammerConfig::new("length prefix", 200), &[3, b'a', b'b', b'c'], |data| {
 ///     if let Some((&n, rest)) = data.split_first() {

@@ -1,6 +1,6 @@
 #![cfg(not(target_arch = "wasm32"))]
 
-use craft_testkit::{SourceLimits, rust_sources_with_limits};
+use craft_testkit_ac30147::{SourceLimits, rust_sources_with_limits};
 use std::io::ErrorKind;
 use std::path::{Path, PathBuf};
 

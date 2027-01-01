@@ -6,7 +6,7 @@
 
 use std::process::{Command, Output};
 
-use craft_testkit::prop::{SEED, config};
+use craft_testkit_ac30147::prop::{SEED, config};
 use proptest::prelude::any;
 use proptest::strategy::{Strategy, ValueTree};
 use proptest::test_runner::TestRunner;

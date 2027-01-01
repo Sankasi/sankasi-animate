@@ -1,9 +1,9 @@
-//! Tests of `craft_testkit::fonts` on faces assembled here from bytes.
+//! Tests of `craft_testkit_ac30147::fonts` on faces assembled here from bytes.
 //!
 //! The helpers below read the output by the offsets the OpenType specification gives, without the
 //! crate's own parser, so a test fails when a field is wrong even if the crate could read it back.
 
-use craft_testkit::fonts::{FontError, collection, rename_family};
+use craft_testkit_ac30147::fonts::{FontError, collection, rename_family};
 
 const FROM: &str = "Source Sans 3";
 const TO: &str = "Sysfont Sans3";

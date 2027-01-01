@@ -11,14 +11,14 @@
 //! Optional skips ignore stderr write failures.
 //!
 //! ```no_run
-//! use craft_testkit::skip::{REQUIRED_VAR, skip};
+//! use craft_testkit_ac30147::skip::{REQUIRED_VAR, skip};
 //!
 //! fn find_qpdf() -> Result<std::path::PathBuf, String> {
 //!     Err("qpdf is not on PATH".into())
 //! }
 //!
 //! // A test returning `()`: bind the program or return.
-//! let qpdf = craft_testkit::or_skip!(find_qpdf(), REQUIRED_VAR);
+//! let qpdf = craft_testkit_ac30147::or_skip!(find_qpdf(), REQUIRED_VAR);
 //! # let _ = qpdf;
 //!
 //! // The same rule without a `Result` to match on.

@@ -978,8 +978,8 @@ pub fn fail_similar(error: ImageError) -> ! {
 /// an error. Evaluates to the [`Verdict`](crate::image::Verdict).
 ///
 /// ```ignore
-/// let options = craft_testkit::image::GoldenOptions::new(&failures, "title_card");
-/// craft_testkit::assert_similar!(&reference, actual, tolerance, options);
+/// let options = craft_testkit_ac30147::image::GoldenOptions::new(&failures, "title_card");
+/// craft_testkit_ac30147::assert_similar!(&reference, actual, tolerance, options);
 /// ```
 #[cfg(not(target_arch = "wasm32"))]
 #[macro_export]

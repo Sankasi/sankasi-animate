@@ -45,7 +45,7 @@ const WORKER_NAME: &str = "craft-testkit deadline";
 ///
 /// ```
 /// use std::time::Duration;
-/// use craft_testkit::deadline::DeadlineLimit;
+/// use craft_testkit_ac30147::deadline::DeadlineLimit;
 ///
 /// // Reads CRAFT_TEST_TIMEOUT_SECS.
 /// let limit: DeadlineLimit = Duration::from_secs(30).into();
@@ -95,7 +95,7 @@ impl From<Duration> for DeadlineLimit<'static> {
 /// it after each change, and every call waiting on it then calls its condition again.
 ///
 /// ```
-/// use craft_testkit::deadline::Signal;
+/// use craft_testkit_ac30147::deadline::Signal;
 ///
 /// let signal = Signal::new();
 /// // A raise with no call waiting is kept: the next wait sees it and calls its condition again.
@@ -138,7 +138,7 @@ impl Signal {
 ///
 /// ```
 /// use std::time::Duration;
-/// use craft_testkit::deadline::with_deadline;
+/// use craft_testkit_ac30147::deadline::with_deadline;
 ///
 /// let sum = with_deadline(Duration::from_secs(30), "sum of 1 to 10", || (1..=10).sum::<u32>());
 /// assert_eq!(sum, 55);
@@ -170,7 +170,7 @@ pub fn with_deadline<'a, T: Send + 'static>(limit: impl Into<DeadlineLimit<'a>>,
 /// ```
 /// use std::sync::atomic::{AtomicBool, Ordering};
 /// use std::time::Duration;
-/// use craft_testkit::deadline::{Signal, wait_until};
+/// use craft_testkit_ac30147::deadline::{Signal, wait_until};
 ///
 /// let ready = AtomicBool::new(false);
 /// let signal = Signal::new();

@@ -17,7 +17,7 @@ mod cases {
     use std::fmt;
     use std::sync::mpsc::{self, Receiver, Sender};
 
-    use craft_testkit::log::{CaptureError, CapturedRecord, MAX_RECORDS, capture_global, records, warnings};
+    use craft_testkit_ac30147::log::{CaptureError, CapturedRecord, MAX_RECORDS, capture_global, records, warnings};
     use log::{Level, LevelFilter};
 
     pub fn run() {

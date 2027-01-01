@@ -1,12 +1,12 @@
-//! Tests of `craft_testkit::bin`. The runner tests start this package's `craft-testkit-fixture`
+//! Tests of `craft_testkit_ac30147::bin`. The runner tests start this package's `craft-testkit-fixture`
 //! binary (`tests/fixture/child.rs`).
 
 use std::collections::HashMap;
 use std::ffi::OsString;
 use std::path::{Path, PathBuf};
 
-use craft_testkit::bin::{self, BinPathError, OutputLimitExceeded, Rejection, Source, Stream, resolve_binary_in};
-use craft_testkit::bin_path;
+use craft_testkit_ac30147::bin::{self, BinPathError, OutputLimitExceeded, Rejection, Source, Stream, resolve_binary_in};
+use craft_testkit_ac30147::bin_path;
 
 const FIXTURE: &str = "craft-testkit-fixture";
 

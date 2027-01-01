@@ -1,7 +1,7 @@
 //! Capture in a process where another logger was installed first.
 #![cfg(not(target_arch = "wasm32"))]
 
-use craft_testkit::log::{CaptureError, capture_global, records, warnings};
+use craft_testkit_ac30147::log::{CaptureError, capture_global, records, warnings};
 use log::{LevelFilter, Log, Metadata, Record};
 
 struct Foreign;
