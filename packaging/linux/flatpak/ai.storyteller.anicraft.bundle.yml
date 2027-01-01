@@ -1,0 +1,23 @@
+# Release Flatpak: ships the prebuilt package, with the same finish-args as
+# the source manifest (ai.storyteller.anicraft.yml) so update checks and
+# host update helpers behave identically.
+app-id: ai.storyteller.anicraft
+runtime: org.gnome.Platform
+runtime-version: '48'
+sdk: org.gnome.Sdk
+command: sankasi-animate
+finish-args:
+  - --share=network
+  - --talk-name=org.freedesktop.Flatpak
+  - --filesystem=xdg-data/ArtCraft/versions:ro
+  - --socket=x11
+  - --socket=wayland
+  - --device=dri
+modules:
+  - name: anicraft
+    buildsystem: simple
+    build-commands:
+      - install -Dm755 sankasi-animate /app/bin/sankasi-animate
+    sources:
+      - type: file
+        path: sankasi-animate
