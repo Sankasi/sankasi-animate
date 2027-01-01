@@ -9,6 +9,9 @@ repository = "https://github.com/Sankasi/sankasi-animate"
 
 [dependencies]
 brotli = { version = "9.1", default-features = false, features = ["std"] }
+# The HarfBuzz subsetter (storytold's fork, branch rust-subset-15.0.0): the `safe` wrappers
+# `lib.rs` calls. Without this line the crate does not compile at all.
+harfbuzz-subset-sys = { git = "https://github.com/storytold/harfbuzz", branch = "rust-subset-15.0.0", package = "harfbuzz-subset-sys" }
 skrifa = "0.49"
 thiserror = { version = "2" }
 unicode-normalization = "0.1.26"
