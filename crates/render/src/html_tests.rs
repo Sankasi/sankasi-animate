@@ -170,7 +170,7 @@ impl Js {
         ctx.eval(Source::from_bytes(FILTERS_JS)).unwrap_or_else(|e| panic!("filters.js: {e}"));
         ctx.eval(Source::from_bytes(HOST_JS)).unwrap();
         let polys: Vec<Value> = m.paths.iter().map(|p| Value::Array(p.flatten(&Affine::IDENTITY, 0.05).into_iter().map(|l| json!({"c": l.closed, "p": l.points.iter().map(|q| json!([q.x, q.y])).collect::<Vec<_>>()})).collect())).collect();
-        let setup = format!("var POLYS = {}; var P = new Animate.Player({}, host);", Value::Array(polys), m.json);
+        let setup = format!("var POLYS = {}; var P = new AniCraft.Player({}, host);", Value::Array(polys), m.json);
         ctx.eval(Source::from_bytes(&setup)).unwrap_or_else(|e| panic!("setup: {e}"));
         Js { ctx }
     }
@@ -933,7 +933,7 @@ fn the_js_player_draws_random_numbers_like_the_rust_player() {
         let m = movie(&d, &HtmlOptions::default());
         let rust = anicraft_doc::player::start_seeded(&d, seed, &mut NoScripts).output;
         let mut js = Js::new(&m);
-        js.eval(&format!("(P = new Animate.Player({}, host, {seed}), 0)", m.json));
+        js.eval(&format!("(P = new AniCraft.Player({}, host, {seed}), 0)", m.json));
         assert_eq!(js.eval("P.start().output"), json!(rust), "seed {seed}");
     }
 }
@@ -1144,8 +1144,8 @@ fn the_js_html_text_reader_and_writer_match_rust_on_any_input() {
     let mut js = Js::new(&m);
     js.ctx
         .eval(Source::from_bytes(
-            "function RT(html) { var b = { font: 'Arial', size: 12, bold: false, italic: false, color: [0, 0, 0], ls: 0, u: false, url: '' }; var p = Animate.htmlText.parse(html, b, { al: 'left' }); \
-             return [p.text, p.runs.map(function (r) { return [r.n, r.s.font, r.s.size, r.s.bold, r.s.italic, r.s.color, r.s.ls, r.s.u, r.s.url]; }), p.paras.map(function (q) { return q.al; }), Animate.htmlText.write(p.text, p.runs, p.paras)]; }",
+            "function RT(html) { var b = { font: 'Arial', size: 12, bold: false, italic: false, color: [0, 0, 0], ls: 0, u: false, url: '' }; var p = AniCraft.htmlText.parse(html, b, { al: 'left' }); \
+             return [p.text, p.runs.map(function (r) { return [r.n, r.s.font, r.s.size, r.s.bold, r.s.italic, r.s.color, r.s.ls, r.s.u, r.s.url]; }), p.paras.map(function (q) { return q.al; }), AniCraft.htmlText.write(p.text, p.runs, p.paras)]; }",
         ))
         .unwrap();
     const PIECES: [&str; 52] = [
@@ -1165,7 +1165,7 @@ fn the_js_html_text_reader_and_writer_match_rust_on_any_input() {
     // `restrict` reads the same in both.
     for (r, text) in [("A-Z 0-9", "Ab 9-z"), ("^a-z", "aBc1"), ("A-Z^Q", "PQR"), ("0-9\\-", "1-2a"), ("", "abc"), ("abc-", "a-c"), ("z-a", "amz"), ("é-ü😀", "é😀a"), ("\\", "\\a"), ("^", "x")] {
         let want: String = text.chars().filter(|c| anicraft_doc::field::allowed(r, *c)).collect();
-        let got = js.eval(&format!("Array.from({}).filter(function (c) {{ return Animate.restrictAllows({}, c); }}).join('')", Value::String(text.into()), Value::String(r.into())));
+        let got = js.eval(&format!("Array.from({}).filter(function (c) {{ return AniCraft.restrictAllows({}, c); }}).join('')", Value::String(text.into()), Value::String(r.into())));
         assert_eq!(got, json!(want), "{r:?} on {text:?}");
     }
 }
@@ -1199,8 +1199,8 @@ fn embedded_glyphs_reach_the_page_and_its_layout_uses_them() {
     js.ctx
         .eval(Source::from_bytes(
             "function L(text, html, multiline) { var tf = Object.assign({}, FIELD); if (multiline) tf.ln = 'multiline'; \
-               var styles = html === null ? Animate.fieldStyles({ text: text, rich: null }, tf) : (function () { var p = Animate.htmlText.parse(html, Animate.fieldStyles({ text: '', rich: null }, tf).runs[0].s, { al: tf.al }); text = p.text; return { runs: p.runs, paras: p.paras }; })(); \
-               return Animate.fieldLayout(tf, text, styles, P.M.fonts, function (st, t) { return Array.from(t).length * st.size * 0.5; }).map(function (l) { return [l.top, l.base, l.h, l.w, l.segs.map(function (s) { return [s.text, s.x, s.w, s.face !== null, s.st.bold, s.st.size]; })]; }); }",
+               var styles = html === null ? AniCraft.fieldStyles({ text: text, rich: null }, tf) : (function () { var p = AniCraft.htmlText.parse(html, AniCraft.fieldStyles({ text: '', rich: null }, tf).runs[0].s, { al: tf.al }); text = p.text; return { runs: p.runs, paras: p.paras }; })(); \
+               return AniCraft.fieldLayout(tf, text, styles, P.M.fonts, function (st, t) { return Array.from(t).length * st.size * 0.5; }).map(function (l) { return [l.top, l.base, l.h, l.w, l.segs.map(function (s) { return [s.text, s.x, s.w, s.face !== null, s.st.bold, s.st.size]; })]; }); }",
         ))
         .unwrap();
     // The field's exported settings, found in the movie's data.
