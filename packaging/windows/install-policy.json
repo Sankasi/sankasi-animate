@@ -1,0 +1,10 @@
+{
+  "name": "Animate",
+  "upgradeCode": "9F3A1C2E-4B5D-4E6F-8A9B-0C1D2E3F4A5B",
+  "registry": [
+    ["-1", "Software\\Sankasi\\Animate", "InstallDir", "C:\\Program Files\\Sankasi\\Animate"],
+    ["-1", "Software\\Sankasi\\Animate", "Version", "0.4.0"],
+    ["-1", "Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Animate", "DisplayName", "Animate"],
+    ["-1", "Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Animate", "Publisher", "Sankasi"]
+  ]
+}

@@ -70,8 +70,6 @@ impl Updates {
 
     /// Start a manual check off the UI thread; repeated requests share the running check.
     pub fn check(&mut self, ctx: &egui::Context) {
-        return; // Sankasi: no self-updater; updates come from the Store.
-        let _ = ctx;
         self.check_using(ctx, || {
             let result = stable_choice()
                 .and_then(|()| Http::new(concat!("Animate/", env!("CARGO_PKG_VERSION"))))

@@ -5444,8 +5444,9 @@ impl eframe::App for App {
     /// a panel fill is skipped (the stage before its first tile, a resize) — the window's
     /// middle looked empty and see-through on a real PC.
     fn clear_color(&self, visuals: &egui::Visuals) -> [f32; 4] {
-        let [r, g, b, _] = visuals.window_fill.to_srgba_unmultiplied();
-        egui::Color32::from_rgba_unmultiplied(r, g, b, 255).to_normalized_gamma_f32()
+        let mut c = visuals.window_fill.to_normalized_gamma_f32();
+        c[3] = 1.0; // opaque: the wallpaper never shows through the window
+        c
     }
 
     fn ui(&mut self, ui: &mut egui::Ui, frame: &mut eframe::Frame) {

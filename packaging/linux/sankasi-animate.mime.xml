@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mime-info xmlns="http://freedesktop.org/standards/shared-mime-info/0.1/">
+  <mime-type type="application/x-anicraft">
+    <comment>Animate document</comment>
+    <icon name="sankasi-animate"/>
+    <glob pattern="*.anicraft"/>
+  </mime-type>
+  <mime-type type="application/x-fla">
+    <comment>Adobe Flash document</comment>
+    <icon name="sankasi-animate"/>
+    <glob pattern="*.fla"/>
+  </mime-type>
+  <mime-type type="application/x-xfl">
+    <comment>Adobe Flash XML document</comment>
+    <icon name="sankasi-animate"/>
+    <glob pattern="*.xfl"/>
+  </mime-type>
+  <mime-type type="application/zip+dotlottie">
+    <comment>Lottie animation</comment>
+    <icon name="sankasi-animate"/>
+    <glob pattern="*.lottie"/>
+  </mime-type>
+</mime-info>

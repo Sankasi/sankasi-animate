@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/04/wxsui">
+  <Product Id="*" Name="Animate" Language="1033" Version="@VERSION@" Manufacturer="Sankasi" UpgradeCode="9F3A1C2E-4B5D-4E6F-8A9B-0C1D2E3F4A5B">
+    <Package InstallerVersion="200" Compressed="yes" InstallScope="perMachine" />
+    <MediaTemplate Cabinet="Animate.cab" EmbedCab="yes" />
+    <Directory Name="TARGETDIR">
+      <Directory Name="ProgramFiles64Folder">
+        <Directory Name="Sankasi">
+          <Directory Name="Animate">
+            <Component>
+              <File Source="sankasi-animate.exe" KeyPath="yes" />
+            </Component>
+          </Directory>
+        </Directory>
+      </Directory>
+    </Directory>
+    <Feature Id="Main" Title="Animate" Level="1">
+      <ComponentRef Id="MainComponent" />
+    </Feature>
+    <InstallExecuteSequence>
+      <WriteRegistryValue Sequence="1" />
+    </InstallExecuteSequence>
+    <RegistryValue Root="HKMU" Key="Software\Sankasi\Animate" Name="InstallDir" Value="C:\Program Files\Sankasi\Animate" Type="string" />
+    <RegistryValue Root="HKMU" Key="Software\Sankasi\Animate" Name="Version" Value="0.4.0" Type="string" />
+    <RegistryValue Root="HKMU" Key="Software\Microsoft\Windows\CurrentVersion\Uninstall\Animate" Name="DisplayName" Value="Animate" Type="string" />
+    <RegistryValue Root="HKMU" Key="Software\Microsoft\Windows\CurrentVersion\Uninstall\Animate" Name="Publisher" Value="Sankasi" Type="string" />
+    <Extension Id="anicraft" ContentType="application/x-anicraft">
+      <SupportedTypes Name=".anicraft" />
+    </Extension>
+    <Extension Id="fla" ContentType="application/x-fla">
+      <SupportedTypes Name=".fla" />
+    </Extension>
+    <Extension Id="xfl" ContentType="application/x-xfl">
+      <SupportedTypes Name=".xfl" />
+    </Extension>
+    <Extension Id="lottie" ContentType="application/zip+dotlottie">
+      <SupportedTypes Name=".lottie" />
+    </Extension>
+  </Product>
+</Wix>

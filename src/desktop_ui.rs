@@ -163,7 +163,7 @@ pub fn about(app: &App, ui: &mut egui::Ui, label_w: f32) -> Option<Act> {
     use crate::theme::{form_note, form_row};
     let mut act = None;
     let place = crate::platform::placement();
-    form_note(ui, label_w, text(Type::Body, "Preview: an early version. Please keep a backup copy of your files."));
+    form_note(ui, label_w, text(Type::Body, tr!("Preview: an early version. Please keep a backup copy of your files.")));
     form_row(ui, label_w, tr!("Version"), |ui| {
         ui.label(text(Type::Data, env!("ANICRAFT_BUILT_VERSION")));
         ui.label(text(Type::Caption, crate::platform::OS.name()));
